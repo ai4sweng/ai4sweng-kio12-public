@@ -1,0 +1,10 @@
+.git
+.env
+assets/*
+!assets/tokenizer
+runs
+state
+handover
+.venv
+**/__pycache__
+.pytest_cache

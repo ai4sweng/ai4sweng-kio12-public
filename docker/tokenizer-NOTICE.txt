@@ -1,0 +1,6 @@
+Tokenizer and chat template files in this directory are unmodified copies from the Hugging Face model
+repository google/gemma-4-12B-it, revision 43c9d014b231474fa7212dbb48a762566c2b255d:
+chat_template.jinja, config.json, generation_config.json, processor_config.json, tokenizer_config.json,
+tokenizer.json (sha256 in SHA256SUMS). License per the model card: apache-2.0
+(license_link: https://ai.google.dev/gemma/docs/gemma_4_license).
+They are used only to count prompt tokens (no model weights). The model weights are NOT in this image.

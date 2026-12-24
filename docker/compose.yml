@@ -1,0 +1,38 @@
+# KIO12 v3 for KIO1. Pattern: AI4SWENG-KIO3 docker/docker-compose.kio1.yml (feat/kio1-integration):
+# service name = Docker DNS name on the shared external network, no host ports, restart unless-stopped,
+# healthcheck on /health. KIO1 reaches it at http://kio12:8000/tasks (kio1.dummy-kios agents.dummy.json:12).
+#
+# Add-ons (Makefile picks them): compose.gpu.yml (GPU passthrough), compose.uc2-port.yml (publish UC2 port).
+name: kio12-kio1
+
+services:
+  kio12:
+    image: kio12-v3:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: kio12
+    restart: unless-stopped
+    env_file:
+      - path: ../.env
+        required: true
+    environment:
+      KIO12_MODEL_VARIANT: ${KIO12_MODEL_VARIANT:-q4km}
+      KIO12_BACKEND: ${KIO12_BACKEND:-ollama}
+    volumes:
+      - ${KIO12_GGUF_DIR:?set KIO12_GGUF_DIR in .env}:/models:ro
+      - ${KIO12_TOKENIZER_HOST_DIR:?set KIO12_TOKENIZER_HOST_DIR in .env}:/tokenizer:ro
+      - kio12_ollama:/ollama
+      - kio12_state:/state
+    networks:
+      - agents
+
+volumes:
+  kio12_ollama:
+  kio12_state:
+
+networks:
+  agents:
+    name: ${KIO_NETWORK:-kio1-network}
+    external: true

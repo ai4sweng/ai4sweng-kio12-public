@@ -1,0 +1,11 @@
+.env
+assets/
+runs/
+state/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+handover/dist/
+handover/verify-output/
+handover/.env

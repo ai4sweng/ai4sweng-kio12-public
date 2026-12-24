@@ -1,0 +1,10 @@
+# GPU passthrough (NVIDIA Container Toolkit). Not used with KIO12_GPU=0.
+services:
+  kio12:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

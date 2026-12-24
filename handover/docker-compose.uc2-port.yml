@@ -1,0 +1,6 @@
+# Optional: publish the UC2 endpoint (container port 8001: POST /api/chat with Bearer token, GET /health) on the
+# host. The KIO1 endpoint (:8000, /tasks) is never published. Use together with docker-compose.yml.
+services:
+  kio12:
+    ports:
+      - "${KIO12_UC2_BIND:-127.0.0.1}:${KIO12_UC2_PORT:?set KIO12_UC2_PORT in .env}:8001"

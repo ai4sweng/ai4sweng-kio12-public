@@ -1,0 +1,6 @@
+# Publish the UC2 endpoint (container :8001, POST /api/chat with Bearer token) on the host.
+# The KIO1 endpoint (:8000) is never published.
+services:
+  kio12:
+    ports:
+      - "${KIO12_UC2_BIND:-127.0.0.1}:${KIO12_UC2_PORT:?set KIO12_UC2_PORT}:8001"

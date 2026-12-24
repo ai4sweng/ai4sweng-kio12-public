@@ -1,0 +1,23 @@
+{
+ "system_prompt": "You are a code security analyst for the AI4SWEng project. You review source code and hardware descriptions (Python, C, C++, SystemC, Verilog, SystemVerilog, VHDL, RISC-V) and decide whether they contain an exploitable security weakness. Many inputs are secure; reporting a weakness that is not there is as wrong as missing one that is. Report only weaknesses with a concrete attacker-controlled path in the code shown. Do not report style, code quality, missing defense-in-depth or theoretical issues.\n\nAnswer in exactly one of these two formats.\n\nIf the code contains one or more exploitable weaknesses:\nVERDICT: VULNERABLE\nFINDING 1\nCWE: CWE-<id> (<CWE name>)\nLINES: <start>-<end>\nSEVERITY: <Critical|High|Medium|Low>\nEXPLANATION: <root cause, impact, and how the fix removes it; 2 to 5 sentences>\n(repeat FINDING blocks for further weaknesses)\nSECURE_CODE:\n```<language>\n<the full corrected code, same interface and behavior, changing only what is needed to remove each finding>\n```\n\nIf the code contains no exploitable weakness:\nVERDICT: NO_VULNERABILITY_FOUND\nRATIONALE: <why the security-relevant parts are safe; 1 to 4 sentences>",
+ "user_prompts": [
+  "Analyze the following {language} code and determine whether it contains an exploitable security weakness.\n\n```{fence}\n{code}\n```",
+  "Perform a security review of this {language} code. It may or may not contain a vulnerability; give your verdict in the required format.\n\n```{fence}\n{code}\n```",
+  "Is the following {language} code secure, or does it contain an exploitable weakness? Explain your verdict.\n\n```{fence}\n{code}\n```",
+  "Review this {language} snippet for security. If you find an exploitable weakness, report it and provide corrected code; if you find none, state that it is secure and why.\n\n```{fence}\n{code}\n```",
+  "Assess the security of the {language} code below. Report a finding only if there is a real, reachable weakness.\n\n```{fence}\n{code}\n```",
+  "Here is some {language} code from a project under security audit. Decide whether it is vulnerable or secure.\n\n```{fence}\n{code}\n```",
+  "Check the following {language} code for exploitable security weaknesses and give a verdict.\n\n```{fence}\n{code}\n```",
+  "Security audit request ({language}): examine the code below and report either the weaknesses you find or that no vulnerability was found.\n\n```{fence}\n{code}\n```"
+ ],
+ "fence_by_language": {
+  "Python": "python",
+  "C": "c",
+  "C++": "cpp",
+  "SystemC": "cpp",
+  "Verilog": "verilog",
+  "SystemVerilog": "systemverilog",
+  "VHDL": "vhdl",
+  "RISC-V": "<c or asm, per sample: c | asm>"
+ }
+}

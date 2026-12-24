@@ -1,0 +1,43 @@
+# KIO12 v3 (security_review, secure_code_remediation) for KIO1. Same layout as the KIO3 deployment (AI4SWENG-KIO3, branch
+# feat/kio1-integration, docker/docker-compose.kio1.yml): service name = DNS name "kio12" on the external
+# network shared with KIO1, no host ports, restart unless-stopped, /health healthcheck.
+# KIO1 registry entry: agents.kio12.json  ->  http://kio12:8000/tasks
+#
+# Start:            docker compose up -d --wait
+# With UC2 port:    docker compose -f docker-compose.yml -f docker-compose.uc2-port.yml up -d --wait
+name: kio12
+
+services:
+  kio12:
+    image: ${KIO12_IMAGE:-kio12-v3:handover}
+    pull_policy: never            # built locally (make build-handover), not from a registry
+    container_name: kio12
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      KIO12_MODEL_VARIANT: ${KIO12_MODEL_VARIANT:?set KIO12_MODEL_VARIANT (q4km or q8) in .env}
+    volumes:
+      # The model file, read-only. Must contain the GGUF of the chosen variant under its original name.
+      - ${KIO12_GGUF_DIR:?set KIO12_GGUF_DIR in .env}:/models:ro
+      - kio12_ollama:/ollama      # Ollama model record (~1 KB; the weights are NOT copied)
+      - kio12_state:/state        # idempotency store (SQLite)
+    networks:
+      - agents
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${KIO12_GPU_DEVICE:-0}"]
+              capabilities: [gpu]
+
+volumes:
+  kio12_ollama:
+  kio12_state:
+
+networks:
+  agents:
+    name: ${KIO_NETWORK:-kio1-network}
+    external: true
